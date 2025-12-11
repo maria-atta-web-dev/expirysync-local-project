@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpirySync - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dsa.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .login-features {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .feature-item i {
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <h1><i class="fas fa-shield-alt"></i> ExpirySync</h1>
+                <p>Smart Inventory Expiry Management</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" placeholder="manager@expirysync.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+                </button>
+                
+                <p class="text-center mt-3">
+                    <a href="#" style="color: var(--secondary);">Forgot Password?</a>
+                </p>
+            </form>
+            
+            <div class="login-footer text-center mt-4">
+                <small style="color: rgba(255, 255, 255, 0.8);">
+                    <i class="fas fa-project-diagram"></i> DSA-Powered System
+                </small>
+            </div>
+            
+            <div class="login-features">
+                <h5 style="color: white; margin-bottom: 15px;">
+                    <i class="fas fa-star"></i> DSA Features Demonstrated
+                </h5>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Stack Operations (LIFO)</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-stream"></i>
+                        <span>Queue Processing (FIFO)</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-sort-amount-up"></i>
+                        <span>Priority Queue (Heap)</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-sort"></i>
+                        <span>Sorting Algorithms</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-search"></i>
+                        <span>Searching Algorithms</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-code"></i>
+                        <span>Java Backend Simulation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('login-form');
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple login - just set a flag in localStorage
+                localStorage.setItem('expirysync_loggedIn', 'true');
+                localStorage.setItem('expirysync_user', JSON.stringify({
+                    name: 'Store Manager',
+                    email: 'manager@expirysync.com',
+                    role: 'admin',
+                    lastLogin: new Date().toISOString()
+                }));
+                
+                // Show loading state
+                const submitBtn = loginForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+                submitBtn.disabled = true;
+                
+                // Simulate login delay
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            });
+            
+            // Auto-fill demo credentials
+            const emailInput = loginForm.querySelector('input[type="email"]');
+            const passwordInput = loginForm.querySelector('input[type="password"]');
+            
+            emailInput.value = 'manager@expirysync.com';
+            passwordInput.value = 'password123';
+            
+            // Add some animation
+            const inputs = loginForm.querySelectorAll('.form-control');
+            inputs.forEach((input, index) => {
+                input.style.animationDelay = `${index * 0.1}s`;
+                input.classList.add('animated-input');
+            });
+        });
+    </script>
+    
+    <style>
+        .animated-input {
+            animation: slideUp 0.5s ease forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body>
+</html>
